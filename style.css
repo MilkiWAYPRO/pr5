@@ -1,0 +1,189 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    overflow: hidden;
+}
+
+.scene {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 88% 15%, #fff7ae 0 34px, rgba(255, 224, 102, 0.35) 35px 52px, transparent 54px),
+        radial-gradient(ellipse 90px 35px at 18% 20%, rgba(255, 255, 255, 0.92) 0 65%, transparent 67%),
+        radial-gradient(ellipse 65px 30px at 22% 17%, rgba(255, 255, 255, 0.92) 0 65%, transparent 67%),
+        radial-gradient(ellipse 100px 36px at 56% 14%, rgba(255, 255, 255, 0.9) 0 65%, transparent 67%),
+        radial-gradient(ellipse 70px 30px at 60% 11%, rgba(255, 255, 255, 0.9) 0 65%, transparent 67%),
+        linear-gradient(180deg, #6ec6ff 0%, #bde7ff 65%, #e6f6ff 100%);
+}
+
+.scene::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 140px;
+    background:
+        repeating-linear-gradient(90deg, #ffffff 0 48px, transparent 48px 96px) left 0 bottom 48px / 100% 6px no-repeat,
+        linear-gradient(180deg, #58b347 0 26px, #419132 26px 32px, #3b3f46 32px 100%);
+}
+
+.scene::after {
+    content: "";
+    position: absolute;
+    left: -10%;
+    right: -10%;
+    bottom: 132px;
+    height: 90px;
+    background:
+        radial-gradient(ellipse 55% 95% at 22% 100%, #7bc96f 0 98%, transparent 100%),
+        radial-gradient(ellipse 60% 100% at 74% 100%, #6ab85e 0 98%, transparent 100%);
+    z-index: 0;
+}
+
+.scenery {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 134px;
+    height: 170px;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.scenery::before {
+    content: "";
+    position: absolute;
+    left: 14%;
+    bottom: 0;
+    width: 120px;
+    height: 115px;
+    background:
+        linear-gradient(135deg, transparent 50%, #c0392b 50%) 0 0 / 50% 45px no-repeat,
+        linear-gradient(225deg, transparent 50%, #a93226 50%) 100% 0 / 50% 45px no-repeat,
+        linear-gradient(#ffe066, #ffd43b) 18px 60px / 24px 24px no-repeat,
+        linear-gradient(#ffe066, #ffd43b) 78px 60px / 24px 24px no-repeat,
+        linear-gradient(#6c462f, #543522) 50px 72px / 20px 43px no-repeat,
+        linear-gradient(180deg, #fdf3dc, #f3e0bc) 10px 45px / 100px 70px no-repeat;
+}
+
+.scenery::after {
+    content: "";
+    position: absolute;
+    left: calc(14% + 145px);
+    bottom: 0;
+    width: 90px;
+    height: 150px;
+    background:
+        radial-gradient(circle 28px at 45px 34px, #3b9432 98%, transparent 100%),
+        radial-gradient(circle 24px at 26px 56px, #2f7d27 98%, transparent 100%),
+        radial-gradient(circle 24px at 64px 56px, #47a63d 98%, transparent 100%),
+        radial-gradient(circle 26px at 45px 62px, #3b9432 98%, transparent 100%),
+        linear-gradient(#7f4f24, #582f0e) 38px 72px / 14px 78px no-repeat;
+}
+
+.car {
+    position: absolute;
+    bottom: 56px;
+    left: -200px;
+    width: 200px;
+    height: 92px;
+    z-index: 2;
+    animation: drive 3.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.car::before {
+    content: "";
+    position: absolute;
+    left: 28px;
+    top: 4px;
+    width: 112px;
+    height: 40px;
+    border-radius: 26px 42px 0 0;
+    overflow: hidden;
+    background:
+        linear-gradient(135deg, #dff6ff 0%, #8ecae6 100%) 12px 8px / 38px 26px no-repeat,
+        linear-gradient(135deg, #dff6ff 0%, #8ecae6 100%) 56px 8px / 36px 26px no-repeat,
+        linear-gradient(180deg, #ef233c 0%, #d90429 100%);
+    box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.35);
+}
+
+.car::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 16px;
+    width: 200px;
+    height: 36px;
+    border-radius: 10px 26px 8px 8px;
+    background:
+        radial-gradient(circle 22px at 44px 36px, #25282e 98%, transparent 100%),
+        radial-gradient(circle 22px at 156px 36px, #25282e 98%, transparent 100%),
+        linear-gradient(180deg, #fff3b0, #ffd166) right 0 top 10px / 14px 10px no-repeat,
+        linear-gradient(180deg, #ff7b00, #d00000) left 0 top 8px / 10px 12px no-repeat,
+        linear-gradient(#2b2d42, #2b2d42) 84px 11px / 14px 4px no-repeat,
+        linear-gradient(180deg, transparent 0 31px, #2b2d42 31px 36px),
+        linear-gradient(180deg, #ef233c 0%, #d90429 65%, #9b051e 100%);
+    box-shadow: 12px 10px 18px rgba(0, 0, 0, 0.25);
+}
+
+.wheel {
+    position: absolute;
+    bottom: 0;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    z-index: 3;
+    background:
+        radial-gradient(circle, #adb5bd 0 4px, #2b2d42 4px 6px, #e9ecef 6px 11px, #1b1d21 11px 19px);
+    animation: spin 3.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.wheel::before,
+.wheel::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 22px;
+    height: 3px;
+    background-color: #adb5bd;
+    transform: translate(-50%, -50%);
+}
+
+.wheel::after {
+    transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.wheel--back {
+    left: 25px;
+}
+
+.wheel--front {
+    right: 25px;
+}
+
+@keyframes drive {
+    0% {
+        left: -200px;
+    }
+    100% {
+        left: calc(100% - 250px);
+    }
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(3600deg);
+    }
+}
